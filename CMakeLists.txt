@@ -22,7 +22,10 @@ set(blocks_sources
 )
 
 set(DYLIB_INSTALL_NAME "/usr/lib/system/libsystem_blocks.dylib")
-add_circular(system_blocks FAT
+# the ppc slice (opt-in, see cmake/darling_ppc.cmake): the runtime uses a little C++ (a template, auto, nullptr) but no library
+set_source_files_properties(runtime.cpp PROPERTIES PPC_COMPILE_FLAGS "-x c++ -std=gnu++14 -fno-exceptions -fno-rtti -fno-threadsafe-statics")
+add_circular(system_blocks FAT PPC PPC_STRICT
+	PPC_SIBLINGS system_kernel system_c system_malloc system_pthread platform system_dyld compiler_rt
 	SOURCES
 		${blocks_sources}
 	SIBLINGS
