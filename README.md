@@ -2,7 +2,7 @@
 
 ## Upstream URL
 
-https://github.com/apple-oss-distributions/libclosure/tree/libclosure-79
+https://github.com/apple-oss-distributions/libclosure/tree/libclosure-96
 
 ## Updating Source
 
