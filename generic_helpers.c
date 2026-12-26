@@ -1,4 +1,5 @@
 #include "Block_private.h"
+#include "blocks_objc.h"
 
 #if HAVE_UNWIND
 
