@@ -16,4 +16,10 @@
 #endif
 #endif
 
+// Whether the runtime copies and releases the captured objects of blocks that leave this to it (generic helpers,
+// see Block_private.h). Apple's binaries contain such blocks. It needs the Objective-C runtime and libunwind.
+#ifndef HAVE_UNWIND
+#define HAVE_UNWIND HAVE_OBJC
+#endif
+
 #endif

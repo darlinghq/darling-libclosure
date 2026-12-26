@@ -29,7 +29,7 @@ static void (^globalBlock)(void) = ^{ };
 int main(void)
 {
 	int captured = 42;
-	int seen = 0;
+	__block int seen = 0;
 	void (^stackBlock)(void) = ^{ seen = captured; };
 	void (^heapBlock)(void) = Block_copy(stackBlock);
 

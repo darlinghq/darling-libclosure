@@ -8,6 +8,7 @@
  */
 
 #include "Block_private.h"
+#include "blocks_objc.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdlib.h>

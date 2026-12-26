@@ -18,8 +18,12 @@ add_definitions(-DHAVE_STDINT_H=1)
 set(blocks_sources
 	data.c
 	data.m
+	generic_helpers.c
 	runtime.cpp
 )
+
+# it cleans up when copying a captured object throws
+set_source_files_properties(generic_helpers.c PROPERTIES COMPILE_OPTIONS -fexceptions)
 
 set(DYLIB_INSTALL_NAME "/usr/lib/system/libsystem_blocks.dylib")
 # the ppc slice (opt-in, see cmake/darling_ppc.cmake): the runtime uses a little C++ (a template, auto, nullptr) but no library
@@ -34,6 +38,8 @@ add_circular(system_blocks FAT PPC PPC_STRICT
 		system_pthread
 		platform
 		system_c
+		unwind
+		compiler_rt
 #	UPWARD
 #		objc_firstpass
 )
